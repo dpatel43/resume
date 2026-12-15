@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dharmeshbhai R Patel — Resume</title>
+<meta name="description" content="Dharmeshbhai R Patel — Senior Staff Software Engineer, Java / Spring Boot / Kotlin, finance and telecom billing domains.">
+<style>
+  :root {
+    --bg: #f5f7fb;
+    --card: #ffffff;
+    --ink: #1d2433;
+    --muted: #5b6474;
+    --accent: #2563eb;
+    --accent-soft: #e8efff;
+    --line: #e3e8f1;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  header.hero {
+    background: #eef3fb;
+    color: var(--ink);
+    border-bottom: 1px solid var(--line);
+    padding: 56px 24px 64px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  .hero h1 { margin: 0 0 4px; font-size: 2.4rem; letter-spacing: -0.02em; }
+  .hero .title { font-size: 1.15rem; opacity: 0.95; margin: 0 0 18px; }
+  .contact { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 0.95rem; }
+  .contact span, .contact a { color: var(--muted); opacity: 1; }
+  .contact a { text-decoration: underline; text-underline-offset: 3px; }
+
+  main { margin-top: -36px; padding-bottom: 48px; }
+  section.card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+    padding: 28px 32px;
+    margin-bottom: 22px;
+  }
+  section.card h2 {
+    margin: 0 0 16px;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  section.card h2::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+  p.objective { margin: 0; font-size: 1.05rem; color: var(--muted); }
+
+  ul.bullets { margin: 0; padding-left: 20px; }
+  ul.bullets li { margin-bottom: 6px; }
+  ul.bullets li strong { color: var(--ink); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .skill {
+    background: var(--accent-soft);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .skill h3 { margin: 0 0 6px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: #1e3a8a; }
+  .skill p { margin: 0; font-size: 0.93rem; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    background: var(--accent-soft);
+    color: #1e3a8a;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 0.88rem;
+    font-weight: 500;
+  }
+
+  .timeline { position: relative; margin: 0; padding: 0; list-style: none; }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background: var(--line);
+  }
+  .job { position: relative; padding: 0 0 26px 28px; }
+  .job:last-child { padding-bottom: 0; }
+  .job::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid var(--accent);
+  }
+  .job-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 16px;
+  }
+  .job h3 { margin: 0; font-size: 1.08rem; }
+  .company { color: var(--accent); font-weight: 600; }
+  .dates {
+    font-size: 0.88rem;
+    color: var(--muted);
+    background: #f1f4f9;
+    padding: 2px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .project { margin: 4px 0 8px; color: var(--muted); font-size: 0.95rem; font-style: italic; }
+  .job h4 {
+    margin: 12px 0 4px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .job p.desc { margin: 0 0 6px; font-size: 0.95rem; }
+  .tech { margin-top: 10px; font-size: 0.9rem; color: var(--muted); }
+  .tech strong { color: var(--ink); }
+
+  .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .edu {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .edu h3 { margin: 0 0 4px; font-size: 1rem; }
+  .edu .school { color: var(--muted); font-size: 0.93rem; }
+  .edu .meta { margin-top: 8px; font-size: 0.85rem; color: var(--accent); font-weight: 600; }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    padding: 8px 0 32px;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+    padding: 6px;
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+  }
+  .tab {
+    flex: 1 1 auto;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .tab:hover { background: var(--accent-soft); color: #1e3a8a; }
+  .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tab[aria-selected="true"] {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+  }
+  section.card[hidden] { display: none; }
+
+  /* Personal project */
+  .proj-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .proj-status {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #166534;
+    background: #e8f7ee;
+    border-radius: 999px;
+    padding: 2px 10px;
+    margin-bottom: 8px;
+  }
+  .proj-title { margin: 0 0 4px; font-size: 1.35rem; color: var(--ink); }
+  .proj-sub { margin: 0; color: var(--muted); }
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    padding: 9px 18px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+  .btn:hover { background: #1d4ed8; color: #fff; text-decoration: none; }
+  .proj-block { margin-top: 24px; }
+  .proj-block h4 {
+    margin: 0 0 10px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .proj-ai {
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 14px 18px;
+  }
+  .proj-ai h4 { color: var(--accent); }
+  .proj-ai p { margin: 0 0 10px; font-size: 0.95rem; }
+  .proj-note { margin: 22px 0 0; font-size: 0.85rem; color: var(--muted); font-style: italic; }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 1.9rem; }
+    section.card { padding: 22px 20px; }
+    .tab { flex: 1 1 45%; font-size: 0.88rem; padding: 9px 10px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+
+  @media print {
+    body { background: #fff; }
+    header.hero, header.hero::before, header.hero::after { animation: none; }
+    section.card, section.card:hover, .skill, .job, .job:hover, .edu, .edu:hover { transform: none; animation: none; box-shadow: none; }
+    .job::before, .skill::before { animation: none; display: none; }
+    .hero h1, .company, section.card h2, footer { -webkit-text-fill-color: initial; color: var(--ink); background: none; }
+  }
+
+  @media print {
+    body { background: #fff; }
+    header.hero { background: #fff; color: var(--ink); padding: 0 0 12px; }
+    .hero .title, .contact span, .contact a { color: var(--ink); opacity: 1; }
+    main { margin-top: 0; }
+    section.card { box-shadow: none; border: none; padding: 12px 0; break-inside: avoid-page; }
+    .tabs { display: none; }
+    section.card[hidden] { display: block; }
+    .skill, .chip { background: #eef2f8; }
+    a { color: var(--ink); }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Dharmeshbhai R Patel</h1>
+    <p class="title">Senior Staff Software Engineer · Java / Spring Boot / Kotlin</p>
+    <div class="contact">
+      <a href="mailto:dharmesh12@gmail.com">dharmesh12@gmail.com</a>
+      <span>(201) 772-6869</span>
+      <span>Groton, MA</span>
+      <a href="https://www.linkedin.com/in/dharmspatel/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="tabs" role="tablist" aria-label="Resume sections">
+    <button class="tab" role="tab" id="tab-objective" aria-controls="panel-objective" aria-selected="true" tabindex="0">Objective</button>
+    <button class="tab" role="tab" id="tab-summary" aria-controls="panel-summary" aria-selected="false" tabindex="-1">Summary</button>
+    <button class="tab" role="tab" id="tab-skills" aria-controls="panel-skills" aria-selected="false" tabindex="-1">Skills</button>
+    <button class="tab" role="tab" id="tab-education" aria-controls="panel-education" aria-selected="false" tabindex="-1">Education</button>
+    <button class="tab" role="tab" id="tab-certifications" aria-controls="panel-certifications" aria-selected="false" tabindex="-1">Certifications</button>
+    <button class="tab" role="tab" id="tab-experience" aria-controls="panel-experience" aria-selected="false" tabindex="-1">Experience</button>
+    <button class="tab" role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="false" tabindex="-1">Projects</button>
+  </nav>
+
+  <section class="card" role="tabpanel" id="panel-objective" aria-labelledby="tab-objective">
+    <h2>Objective</h2>
+    <p class="objective">To pursue a highly challenging career in the IT industry and work closely with a team of highly experienced professionals so as to enable myself to grow along with the firm.</p>
+  </section>
+
+  <section class="card" role="tabpanel" id="panel-summary" aria-labelledby="tab-summary" hidden>
+    <h2>Summary</h2>
+    <ul class="bullets">
+      <li>Strong experience in Information Technology as a <strong>Java/J2EE/Spring Boot</strong> developer with strong <strong>Finance &amp; Telecom billing</strong> domain experience.</li>
+      <li>Extensive experience in analysis, design, development, testing, maintenance, performance tuning and client-server applications using <strong>Java, Spring Boot, EJB, JDBC, JAX-RS (REST), JMS, Spring, AngularJS, JavaScript, XML</strong> and <strong>PL/SQL</strong>.</li>
+      <li>Proficient in designing applications using Core Java and J2EE Design Patterns.</li>
+      <li>Expertise using rapid application development tools like <strong>IntelliJ, Eclipse, Apache Ant, Maven, Ivy</strong>.</li>
+      <li>Good experience with relational databases like <strong>Oracle, MS-SQL, MySQL, PostgreSQL, Snowflake</strong> and <strong>MongoDB</strong>.</li>
+      <li>Experience with test-driven development using unit-testing frameworks such as <strong>JUnit, Cucumber, Selenium</strong>.</li>
+      <li>Hands-on experience of the full software development life cycle (analysis, design, implementation, testing) with performance tuning, documentation and <strong>Agile</strong> methodology.</li>
+      <li>Highly organized, able to manage multiple projects and meet deadlines.</li>
+      <li>Strong analytical, communication, problem-solving, interpersonal, organizational and team-monitoring skills.</li>
+    </ul>
+  </section>
+
+  <section class="card" role="tabpanel" id="panel-skills" aria-labelledby="tab-skills" hidden>
+    <h2>Software Skills</h2>
+    <div class="skills-grid">
+      <div class="skill"><h3>Languages &amp; Scripts</h3><p>Java, Kotlin, PL/SQL, Shell Script, HTML, AngularJS, C#.NET</p></div>
+      <div class="skill"><h3>Enterprise Java</h3><p>Servlets, EJB, JNDI, JMX, Spring Boot, JAX-RS (REST), JMS</p></div>
+      <div class="skill"><h3>Java Standard Edition</h3><p>JDBC, Serialization, JNI, Java RMI, Socket Programming, Javadoc, Swagger</p></div>
+      <div class="skill"><h3>App / Web Servers</h3><p>Apache Tomcat, WebLogic, WebSphere, Apache Web Server</p></div>
+      <div class="skill"><h3>Databases</h3><p>MS-SQL, Oracle, MySQL, Snowflake, ClickHouse, PostgreSQL</p></div>
+      <div class="skill"><h3>Observability</h3><p>Kibana, Grafana, Prometheus, Jaeger</p></div>
+      <div class="skill"><h3>CI/CD &amp; Cloud</h3><p>AWS (ECS, EBS, S3, SNS), Terraform, CircleCI</p></div>
+      <div class="skill"><h3>Source Control</h3><p>SVN, Perforce</p></div>
+      <div class="skill"><h3>OS &amp; Environment</h3><p>Windows, Linux, Mac</p></div>
+    </div>
+    <h3 style="margin:22px 0 10px;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">AI Tools</h3>
+    <div class="chips">
+      <span class="chip">Claude Code</span>
+      <span class="chip">Claude AI</span>
+      <span class="chip">ChatGPT</span>
+      <span class="chip">Windsurf</span>
+    </div>
+  </section>
+
+  <section class="card" role="tabpanel" id="panel-education" aria-labelledby="tab-education" hidden>
+    <h2>Education</h2>
+    <div class="edu-grid">
+      <div class="edu">
+        <h3>Master of Science in Computer Science</h3>
+        <div class="school">Stevens Institute of Technology, Hoboken, NJ</div>
+        <div class="meta">Aug 2007 – Dec 2008 · GPA 3.40</div>
+      </div>
+      <div class="edu">
+        <h3>Bachelor of Engineering in Computer Engineering</h3>
+        <div class="school">Sardar Patel University, Gujarat, India</div>
+        <div class="meta">Jul 2001 – Jul 2005 · GPA 3.51</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" role="tabpanel" id="panel-certifications" aria-labelledby="tab-certifications" hidden>
+    <h2>Certifications</h2>
+    <div class="chips">
+      <span class="chip">Sun Certified Java Programmer (SCJP)</span>
+    </div>
+  </section>
+
+  <section class="card" role="tabpanel" id="panel-experience" aria-labelledby="tab-experience" hidden>
+    <h2>Professional Experience</h2>
+    <ol class="timeline">
+
+      <li class="job">
+        <div class="job-head">
+          <h3><span class="company">Ridgeline Inc.</span> · Senior Staff Software Engineer</h3>
+          <span class="dates">Jul 2025 – Present</span>
+        </div>
+        <p class="project">Performance Reporting Team (full-time)</p>
+        <p class="desc">The Performance Reporting team delivers end-user reporting solutions that let stakeholders analyze portfolio performance and attribution metrics. It keeps calculations within SLA timelines while maintaining strict data consistency across systems, oversees IBOR data quality validation, computes Performance Measurement and Attribution (PMA) metrics, benchmarks them for investment analysis, and builds scalable ETL pipelines for benchmark and historical data.</p>
+        <h4>Responsibilities</h4>
+        <ul class="bullets">
+          <li>Architect and build high-performance, scalable platforms for portfolio performance and attribution.</li>
+          <li>Define system design standards, data models and engineering best practices; lead complex initiatives across teams and domains.</li>
+          <li>Design and implement <strong>time-weighted return (TWR)</strong>, <strong>money-weighted return (MWR/IRR)</strong> and benchmark-relative analytics.</li>
+          <li>Build <strong>Brinson attribution models</strong> (allocation, selection, interaction effects).</li>
+          <li>Support multi-asset portfolios (equities, fixed income, derivatives, alternatives); ensure precision in corporate actions, cash flows, FX and pricing data.</li>
+          <li>Develop robust <strong>ETL/ELT pipelines</strong> for market data, holdings, transactions and benchmarks; optimize time-series storage.</li>
+          <li>Use <strong>Claude AI</strong> for code generation, refactoring, automated unit tests, code reviews and large-scale document summarization; integrated Claude into backend services for automated analysis and report generation.</li>
+          <li>Prompt engineering for LLMs to automate technical documentation and code generation.</li>
+          <li>Mentor senior and junior engineers and influence engineering culture.</li>
+        </ul>
+        <p class="tech"><strong>Tech stack:</strong> Java / J2EE / Kotlin, ClickHouse, PostgreSQL, AWS</p>
+      </li>
+
+      <li class="job">
+        <div class="job-head">
+          <h3><span class="company">State Street / Charles River Development</span> · Tech Lead</h3>
+          <span class="dates">Oct 2019 – Jul 2025</span>
+        </div>
+        <p class="project">Project: PMAR (Performance Measurement and Attribution) · Jan 2012 – Apr 2018</p>
+        <p class="desc">PMAR calculates returns, contributions and attribution effects for every account and position in each portfolio. It provides a UI to report these calculations over user-defined classifications and timeframes, and exports them to client reporting platforms. Results guide future investment strategy based on the past performance of holdings and sectors.</p>
+        <h4>Responsibilities</h4>
+        <ul class="bullets">
+          <li>Led two scrum teams (10–12 engineers, including product specialists and automation engineers); gathered requirements and drove architectural discussions for new features.</li>
+          <li>Designed and implemented a high-performance calculation engine using multithreading and JMS, running daily.</li>
+          <li>Implemented web services exposing returns, contributions and attribution results to client reporting platforms; continuously improved calculation performance.</li>
+          <li>Designed a flexible calculation engine that lets users define their own formulas.</li>
+          <li>Implemented PMA as a microservice for cloud deployment.</li>
+          <li>Designed and implemented an auditing module for PMA number verification.</li>
+          <li>Tuned the application by optimizing the database and garbage collection; mentored junior developers and co-ops.</li>
+        </ul>
+      </li>
+
+      <li class="job">
+        <div class="job-head">
+          <h3><span class="company">Chewy Inc</span> · Senior Software Engineer III</h3>
+          <span class="dates">Oct 2018 – Sep 2019</span>
+        </div>
+        <p class="project">Project: Supply Chain Management</p>
+        <p class="desc">Chewy's internal supply chain management system analyzes and optimizes supply chain operations, overseeing inventory and distribution. It auto-generates orders by negotiating prices with vendors.</p>
+        <h4>Responsibilities</h4>
+        <ul class="bullets">
+          <li>Led a team of 5 contractors; mentored them and managed Agile stand-ups and sprint demos.</li>
+          <li>Designed and helped implement front-end and back-end applications using Spring Boot and VueJS.</li>
+          <li>Implemented CI/CD scripts with Terraform and CircleCI for automated deployment to AWS.</li>
+          <li>Performance tuning of the application.</li>
+        </ul>
+      </li>
+
+      <li class="job">
+        <div class="job-head">
+          <h3><span class="company">Worldpay Inc</span> · Principal Software Engineer</h3>
+          <span class="dates">Apr 2018 – Sep 2018</span>
+        </div>
+        <p class="project">Project: HotHot</p>
+        <p class="desc">The hot-hot project split the load across sites to handle a higher number of merchants; transactions could be sent to any site. It also centralized the nightly processes into a backend.</p>
+      </li>
+
+      <li class="job">
+        <div class="job-head">
+          <h3><span class="company">Apple</span> (Consultant through Infosys) · Software Consultant</h3>
+          <span class="dates">Oct 2011 – Jan 2012</span>
+        </div>
+        <p class="project">Project: Beacon Tool</p>
+        <p class="desc">Beacon is a centralized, real-time log database for all iCloud applications, letting developers debug production problems efficiently by persisting all production log data.</p>
+      </li>
+
+      <li class="job">
+        <div class="job-head">
+          <h3><span class="company">Goldman Sachs</span> (New York, NY) · Software Analyst Developer I</h3>
+          <span class="dates">Nov 2010 – Oct 2011</span>
+        </div>
+        <p class="project">Project: Credit Risk Technology</p>
+        <p class="desc">Developed complex risk models to assess the risk of counterparties the firm trades with, and a reporting tool used by the Trading Desk before trades are booked.</p>
+      </li>
+
+      <li class="job">
+        <div class="job-head">
+          <h3><span class="company">Vonage Networks</span> (Holmdel, NJ) · Software Engineer</h3>
+          <span class="dates">Jan 2009 – Nov 2010</span>
+        </div>
+        <p class="project">Module: IVR Web Service</p>
+        <p class="desc">Provided the APIs for an Interactive Voice Response system that plays dynamic messages during calls, reducing the workload of Customer Care Agents. Also provided SOAP 1.2 APIs for credit card / ECP payments, payment method changes and account balance queries.</p>
+      </li>
+
+      <li class="job">
+        <div class="job-head">
+          <h3><span class="company">Elitecore Technologies</span> (Ahmedabad, India) · Senior Software Engineer</h3>
+          <span class="dates">Jul 2005 – Jul 2007</span>
+        </div>
+        <p class="project">Mediation System / In-SCP (Prepaid / Postpaid Charging)</p>
+        <p class="desc">Worked on a real-time, carrier-grade convergent mediation platform that lets service providers integrate prepaid and postpaid services across traditional and next-generation IP and mobile networks.</p>
+        <h4>Responsibilities</h4>
+        <ul class="bullets">
+          <li>Designed and built the IN-SCP integration server that parses Authorization, Re-Authorization and Accounting pre-paid requests and forwards them to the rating engine.</li>
+          <li>Rolled out new IP and VoIP products, covering invoicing, product definition, billing engine customization and general-ledger revenue recognition.</li>
+          <li>Developed multithreaded, socket-based and file-based server applications (Collection, Parsing, Processing and Distribution services) and a JDBC connection pool.</li>
+          <li>Worked directly with customers to shape the product.</li>
+        </ul>
+      </li>
+
+    </ol>
+  </section>
+
+  <section class="card" role="tabpanel" id="panel-projects" aria-labelledby="tab-projects" hidden>
+    <h2>Personal Project</h2>
+    <div class="proj-head">
+      <div>
+        <span class="proj-status">Live preview</span>
+        <h3 class="proj-title">Minerva Alpha</h3>
+        <p class="proj-sub">A stock watchlist with scores, price alerts and daily digests. Built as a hands-on learning project for mobile and full-stack development.</p>
+      </div>
+      <a class="btn" href="https://alpha.minervaims.dev" target="_blank" rel="noopener">Open live app &rarr;</a>
+    </div>
+
+    <div class="proj-block">
+      <h4>What it does</h4>
+      <div class="skills-grid">
+        <div class="skill"><h3>Watchlist</h3><p>Track stocks with live prices and scores, sortable by score.</p></div>
+        <div class="skill"><h3>Stock Detail</h3><p>Price chart by range, score breakdown with reasons, key figures and recent news.</p></div>
+        <div class="skill"><h3>AI Analysis</h3><p>On-demand explanation of a stock's score, with a daily limit by plan.</p></div>
+        <div class="skill"><h3>Alerts</h3><p>Price, percent-change and score-move alerts, with an inbox and unread badge.</p></div>
+        <div class="skill"><h3>Daily Digest</h3><p>A summary of the day's alerts at the top of the inbox.</p></div>
+        <div class="skill"><h3>Compare &amp; Scan</h3><p>Two stocks side by side, plus a top-setups scanner for Premium users.</p></div>
+      </div>
+    </div>
+
+    <div class="proj-block">
+      <h4>Built with</h4>
+      <div class="chips">
+        <span class="chip">React Native</span>
+        <span class="chip">Expo SDK 58</span>
+        <span class="chip">TypeScript</span>
+        <span class="chip">Expo Router</span>
+        <span class="chip">Spring Boot API</span>
+        <span class="chip">Google Sign-In</span>
+        <span class="chip">Jest</span>
+        <span class="chip">Cloudflare Workers</span>
+      </div>
+    </div>
+
+    <div class="proj-block">
+      <h4>Platforms</h4>
+      <div class="chips">
+        <span class="chip">iPhone (development build)</span>
+        <span class="chip">Web (alpha.minervaims.dev)</span>
+      </div>
+    </div>
+
+    <div class="proj-block proj-ai">
+      <h4>AI-assisted development</h4>
+      <p>Built with Claude Code. Project instruction files (<code>CLAUDE.md</code> and <code>AGENTS.md</code>) set the architecture, commands and rules the AI follows, so changes stay consistent across features.</p>
+      <div class="chips">
+        <span class="chip">Claude Code</span>
+      </div>
+    </div>
+
+    <p class="proj-note">Scores are informational only, not buy or sell advice.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div>© Dharmeshbhai R Patel</div>
+</footer>
+
+<script>
+  (function () {
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+
+    function show(name, updateHash) {
+      const target = tabs.find(t => t.id === 'tab-' + name);
+      if (!target) return;
+      tabs.forEach(t => {
+        const selected = t === target;
+        t.setAttribute('aria-selected', selected);
+        t.tabIndex = selected ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !selected;
+      });
+      if (updateHash) history.replaceState(null, '', '#' + name);
+    }
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => show(tab.id.replace('tab-', ''), true));
+      tab.addEventListener('keydown', e => {
+        let next = null;
+        if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+        if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (e.key === 'Home') next = tabs[0];
+        if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) {
+          e.preventDefault();
+          next.focus();
+          show(next.id.replace('tab-', ''), true);
+        }
+      });
+    });
+
+    const initial = location.hash.replace('#', '');
+    show(tabs.some(t => t.id === 'tab-' + initial) ? initial : 'objective', false);
+  })();
+</script>
+
+</body>
+</html>
